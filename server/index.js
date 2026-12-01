@@ -1,8 +1,7 @@
 ﻿import http from 'node:http';
-import { readFile, stat, mkdir, appendFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const contentTypes = {
@@ -11,50 +10,18 @@ const contentTypes = {
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain',
 };
-const services = new Set(['Premises security', 'Event security', 'Mobile patrols', 'Personal protection', 'Construction site protection', 'Not sure yet']);
 
 function json(res, status, value) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(value));
 }
 
-export function createAppServer({ distDir = path.join(root, 'dist'), dataDir = path.join(root, 'data') } = {}) {
+export function createAppServer({ distDir = path.join(root, 'dist') } = {}) {
   return http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname === '/api/health' && req.method === 'GET') {
         return json(res, 200, { status: 'ok' });
-      }
-      if (url.pathname === '/api/enquiries' && req.method === 'POST') {
-        if (!req.headers['content-type']?.toLowerCase().startsWith('application/json')) {
-          return json(res, 415, { error: 'Send the enquiry as JSON.' });
-        }
-        let body = '';
-        for await (const chunk of req) {
-          body += chunk.toString();
-          if (Buffer.byteLength(body) > 16384) return json(res, 413, { error: 'Your enquiry is too long.' });
-        }
-        let input;
-        try { input = JSON.parse(body); }
-        catch { return json(res, 400, { error: 'Invalid JSON.' }); }
-        if (!input || typeof input !== 'object' || Array.isArray(input)) {
-          return json(res, 400, { error: 'Invalid enquiry.' });
-        }
-        const enquiry = {};
-        for (const [field, max] of Object.entries({ name: 200, email: 254, service: 100, message: 5000 })) {
-          if (typeof input[field] !== 'string' || !input[field].trim() || input[field].trim().length > max) {
-            return json(res, 400, { error: 'Please provide a valid ' + field + '.' });
-          }
-          enquiry[field] = input[field].trim();
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || !services.has(enquiry.service)) {
-          return json(res, 400, { error: 'Please check your email address and service.' });
-        }
-        enquiry.id = randomUUID();
-        enquiry.createdAt = new Date().toISOString();
-        await mkdir(dataDir, { recursive: true });
-        await appendFile(path.join(dataDir, 'enquiries.jsonl'), JSON.stringify(enquiry) + '\n', { mode: 0o600 });
-        return json(res, 201, { id: enquiry.id, message: 'Enquiry received.' });
       }
       if (url.pathname.startsWith('/api/')) return json(res, 404, { error: 'API route not found.' });
       if (!['GET', 'HEAD'].includes(req.method)) {

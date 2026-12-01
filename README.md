@@ -41,11 +41,18 @@ accessible from other computers. The default host is local only.
 
 ## Enquiries
 
-POST /api/enquiries validates and saves the contact form to data/enquiries.jsonl,
-one JSON record per line. Success is displayed only after the server saves it.
-The data folder is private to the backend and excluded from Git.
-GET /api/health checks that the backend is running.
+1. Create a form in Formspree and set its email notification recipient to
+   `reachcool5@gmail.com`. Verify the recipient if prompted.
+2. In the form's **Integration** tab, copy the ID from the endpoint
+   `https://formspree.io/f/<form-id>`. Set `VITE_FORMSPREE_FORM_ID` to just that
+   ID in **Vercel → Project → Settings → Environment Variables** for the
+   deployment environment you intend to use. This value is public.
+3. Redeploy the site, submit a test enquiry, then check the Formspree
+   submissions dashboard and the Gmail inbox.
 
-Submissions are stored locally; email delivery is not configured.
-Keep the data folder on persistent storage when deploying.
-The existing placeholder contact details remain in the website.
+For local testing, put the same variable in `.env.local` and restart
+`npm run dev`. The browser submits the form directly to Formspree.
+Formspree and Gmail receive contact details and message contents. Keep
+Formspree's spam filtering enabled and limit dashboard and inbox access.
+Existing records in `data/enquiries.jsonl` are historical records.
+On the standalone server, `GET /api/health` checks server liveness.

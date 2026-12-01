@@ -92,19 +92,43 @@ function Home() {
     const handleSubmit = async (event) => {
         event.preventDefault();
         if (submitting) return;
-        setSubmitting(true);
         setSubmitError('');
+        if (!event.currentTarget.reportValidity()) return;
+
+        const formId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim();
+        if (!formId || !/^[a-z0-9]+$/i.test(formId)) {
+            setSubmitError('The enquiry form is temporarily unavailable.');
+            return;
+        }
+
+        const body = new FormData();
+        for (const [field, maxLength] of Object.entries({ name: 200, email: 254, service: 100, message: 5000 })) {
+            const value = formState[field].trim();
+            if (!value || value.length > maxLength) {
+                setSubmitError('Please provide a valid ' + field + '.');
+                return;
+            }
+            body.set(field, value);
+        }
+
+        setSubmitting(true);
         try {
-            const response = await fetch('/api/enquiries', {
+            const response = await fetch('https://formspree.io/f/' + formId, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formState),
+                headers: { Accept: 'application/json' },
+                credentials: 'omit',
+                redirect: 'error',
+                signal: AbortSignal.timeout(12000),
+                body,
             });
-            const result = await response.json();
-            if (!response.ok) throw new Error(result.error || 'Unable to send your enquiry.');
+            if (response.status === 429) {
+                setSubmitError('Too many enquiries. Please wait a minute and try again.');
+                return;
+            }
+            if (!response.ok) throw new Error('Formspree rejected the enquiry.');
             setSubmitted(true);
-        } catch (error) {
-            setSubmitError(error.message || 'Unable to send your enquiry. Please try again.');
+        } catch {
+            setSubmitError('Unable to confirm your enquiry was sent. Please try again.');
         } finally {
             setSubmitting(false);
         }
