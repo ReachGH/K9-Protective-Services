@@ -42,17 +42,17 @@ accessible from other computers. The default host is local only.
 ## Enquiries
 
 1. Create a form in Formspree and set its email notification recipient to
-   `reachcool5@gmail.com`. Verify the recipient if prompted.
+   `info@k9protectiveservices.com.au`. Verify the recipient if prompted.
 2. In the form's **Integration** tab, copy the ID from the endpoint
    `https://formspree.io/f/<form-id>`. Set `VITE_FORMSPREE_FORM_ID` to just that
    ID in **Vercel → Project → Settings → Environment Variables** for the
    deployment environment you intend to use. This value is public.
 3. Redeploy the site, submit a test enquiry, then check the Formspree
-   submissions dashboard and the Gmail inbox.
+   submissions dashboard and the recipient inbox.
 
 For local testing, put the same variable in `.env.local` and restart
 `npm run dev`. The browser submits the form directly to Formspree.
-Formspree and Gmail receive contact details and message contents. Keep
+Formspree and the recipient mailbox receive contact details and message contents. Keep
 Formspree's spam filtering enabled and limit dashboard and inbox access.
 Existing records in `data/enquiries.jsonl` are historical records.
 On the standalone server, `GET /api/health` checks server liveness.
