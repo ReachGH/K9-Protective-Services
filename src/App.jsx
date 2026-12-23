@@ -16,6 +16,7 @@ import Crosshair from 'lucide-react/dist/esm/icons/crosshair.js';
 import Menu from 'lucide-react/dist/esm/icons/menu.js';
 import MoveUpRight from 'lucide-react/dist/esm/icons/move-up-right.js';
 import ShieldCheck from 'lucide-react/dist/esm/icons/shield-check.js';
+import Siren from 'lucide-react/dist/esm/icons/siren.js';
 import X from 'lucide-react/dist/esm/icons/x.js';
 const queryClient = new QueryClient();
 const navItems = [
