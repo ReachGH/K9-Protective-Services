@@ -381,12 +381,8 @@ html { scroll-behavior: smooth; }
   max-width: 680px;
 }
 .hero-title {
-  font-size: clamp(3rem, 8.3vw, 6rem);
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
   overflow-wrap: normal;
-}
-.hero-principle {
-  right: 34%;
-  bottom: 28px;
 }
 @media (min-width: 1024px) {
   .hero {
@@ -417,12 +413,12 @@ html { scroll-behavior: smooth; }
     max-width: min(55vw, 700px);
   }
   .hero-title {
-    font-size: clamp(4.5rem, 6.5vw, 7.5rem);
+    font-size: clamp(4rem, 5.8vw, 6rem);
   }
 }
 @media (max-width: 639px) {
   .hero-title {
-    font-size: clamp(2.75rem, 10.5vw, 4rem);
+    font-size: clamp(2.5rem, 9vw, 4rem);
   }
 }
 
