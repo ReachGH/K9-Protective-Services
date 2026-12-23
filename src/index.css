@@ -384,6 +384,10 @@ html { scroll-behavior: smooth; }
   font-size: clamp(3rem, 7.5vw, 5.5rem);
   overflow-wrap: normal;
 }
+.hero-principle {
+  right: 34%;
+  bottom: 28px;
+}
 @media (min-width: 1024px) {
   .hero {
     min-height: clamp(720px, 90svh, 960px);
