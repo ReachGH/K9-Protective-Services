@@ -26,6 +26,7 @@ const navItems = [
 ];
 const businessName = 'K9 Protective Services';
 const businessEmail = 'info@k9protectiveservices.com.au';
+const businessPhone = { display: '0494 939 341', href: 'tel:+61494939341' };
 const businessLocation = 'Gold Coast, Queensland';
 const abn = '16 056 854 164';
 const nswLicence = 'M/L 000110619';
@@ -299,6 +300,7 @@ function Home() {
                 <p>Get in touch for a site assessment, an event brief, a confidential conversation, or a free construction-site walk-through and trial night. We respond to enquiries within <strong>{responseTime}</strong>.</p>
                 <div className="contact-details">
                   <p><strong>{businessName}</strong><br />{businessLocation}</p>
+                  <p><a href={businessPhone.href}>{businessPhone.display}</a></p>
                   <p><a href={`mailto:${businessEmail}`}>{businessEmail}</a></p>
                   <p>ABN {abn}<br />NSW Master Licence {nswLicence}</p>
                 </div>
@@ -364,6 +366,7 @@ function Footer() {
               <p>Disciplined canine security for places, people and peace of mind.</p>
             </div>
             <div className="footer-links">
+              <a href={businessPhone.href}>{businessPhone.display}</a>
               <a href={`mailto:${businessEmail}`} data-testid="link-footer-email">{businessEmail}</a>
               <a href="/#contact" data-testid="link-footer-enquiry">Contact {businessName}</a>
               <p>Assessments by appointment</p>
