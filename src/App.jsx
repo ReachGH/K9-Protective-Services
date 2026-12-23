@@ -69,7 +69,6 @@ const faqs = [
     ['Will the dog be suitable around members of the public?', 'Our working dogs are trained for control and neutrality. We plan their deployment around your public, staff, visitors and operating rhythm.'],
     ['Can you cover a single event or short notice?', 'Often, yes. Availability depends on the brief, location and lead time. We will be clear about what is practical from the first conversation.'],
     ['Do you operate outside normal business hours?', `Ask us about scheduled patrols and overnight cover. Our on-site response time for urgent security call-outs is ${emergencyResponseTime}.`],
-    ['Where do you offer K9 night patrols?', 'We focus on construction sites across the Gold Coast, Queensland.'],
     ['Can I try a patrol before committing?', 'Yes. Start with a free site walk-through and a trial night to see how the patrol works.'],
     ['How soon will you respond to my enquiry?', `We respond to enquiries within ${responseTime}.`],
 ];
