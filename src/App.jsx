@@ -68,11 +68,10 @@ const faqs = [
     ['Are your teams licensed and insured?', 'We list our NSW Master Licence below. Ask us about licensing and insurance for your brief and what documentation is available with your proposal.'],
     ['Will the dog be suitable around members of the public?', 'Our working dogs are trained for control and neutrality. We plan their deployment around your public, staff, visitors and operating rhythm.'],
     ['Can you cover a single event or short notice?', 'Often, yes. Availability depends on the brief, location and lead time. We will be clear about what is practical from the first conversation.'],
-    ['Do you operate outside normal business hours?', 'Our service is built around your risk profile, not office hours. Ask us about scheduled patrols, overnight cover and responsive support.'],
+    ['Do you operate outside normal business hours?', `Ask us about scheduled patrols and overnight cover. Our on-site response time for urgent security call-outs is ${emergencyResponseTime}.`],
     ['Where do you offer K9 night patrols?', 'We focus on construction sites across the Gold Coast, Queensland.'],
     ['Can I try a patrol before committing?', 'Yes. Start with a free site walk-through and a trial night to see how the patrol works.'],
     ['How soon will you respond to my enquiry?', `We respond to enquiries within ${responseTime}.`],
-    ['What is your emergency security response time?', `We provide an on-site security response within ${emergencyResponseTime} for emergency call-outs. If you need urgent police, fire or ambulance assistance, call Triple Zero (000).`],
 ];
 function Brand({ footer = false }) {
     return (<a href="/#top" className="group flex items-center gap-3" data-testid={footer ? 'link-footer-brand' : 'link-brand'}>
@@ -277,11 +276,6 @@ function Home() {
             <div>
               <h2 className="display text-[clamp(3rem,5.5vw,6.4rem)] font-semibold leading-[.86]">Contact us</h2>
               <p className="mt-8 max-w-[390px] text-[15px] leading-7 text-[#b8c5c8]">Get in touch for a site assessment, an event brief, a confidential conversation, or a free construction-site walk-through and trial night. We respond to enquiries within {responseTime}.</p>
-              <div className="mt-6 border-l-2 border-[#8fc4cc] pl-4 text-[14px] leading-6 text-[#b8c5c8]">
-                <h3 className="font-semibold text-[#edf1f2]">Emergency security call-outs</h3>
-                <p>On-site security response within <strong className="text-[#edf1f2]">{emergencyResponseTime}</strong>.</p>
-                <p>If you need urgent police, fire or ambulance assistance, call <a href="tel:000" className="underline hover:text-[#8fc4cc]">Triple Zero (000)</a>.</p>
-              </div>
               <div className="mt-10 border-t border-[#3d535d] pt-6 text-[13px] leading-6 text-[#afbdc0]">
                 <p className="font-bold text-[#edf1f2]">{businessName}</p>
                 <p>{businessLocation}</p>
