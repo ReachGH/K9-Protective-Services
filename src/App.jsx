@@ -166,7 +166,7 @@ function Home() {
               <div className="hero-intro">
                 <p className="section-label">{businessLocation}</p>
                 <h1>Protection<br /><span>under control.</span></h1>
-                <p className="hero-description">K9 Protective Services is an Australian company providing canine security for businesses, sites, events and private clients who require a calm, capable presence.</p>
+                <p className="hero-description">K9 Protective Services is an Australian company providing canine security for businesses, sites, events and private clients who require a calm, capable presence. Our teams are briefed and ready to act.</p>
                 <div className="hero-actions">
                   <a href="#contact" className="site-button button-primary" data-testid="link-hero-enquiry">Start a conversation <ArrowRight size={17} aria-hidden="true" /></a>
                   <a href="#services" className="site-button button-outline" data-testid="link-hero-services">View services</a>
