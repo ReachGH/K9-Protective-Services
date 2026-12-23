@@ -202,19 +202,26 @@ function Home() {
                 </div>
                 <p>Our teams work at gates, along perimeters and alongside your people to help prevent incidents.</p>
               </div>
-              <div className="service-grid">
-                {serviceItems.map(({ number, title, copy, icon: Icon }) => (
-                  <article key={title} className="service-card" data-testid={`card-service-${number}`}>
-                    <span className="service-icon"><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </article>
-                ))}
+              <div className="services-layout">
+                <div className="service-grid">
+                  {serviceItems.map(({ number, title, copy, icon: Icon }) => (
+                    <article key={title} className="service-card" data-testid={`card-service-${number}`}>
+                      <span className="service-icon"><Icon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+                      <div>
+                        <h3>{title}</h3>
+                        <p>{copy}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
                 <article id="night-patrols" className="service-card service-feature">
-                  <span className="service-icon"><Moon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
-                  <h3>K9 night patrols for Gold Coast construction sites</h3>
-                  <p>Start with a free walk-through and trial night to see how our overnight K9 patrols work.</p>
-                  <a href="#contact" className="site-link" data-testid="link-services-consultation">Arrange a walk-through <ArrowRight size={16} aria-hidden="true" /></a>
+                  <div className="feature-copy">
+                    <span className="service-icon"><Moon size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+                    <h3>K9 night patrols for Gold Coast construction sites</h3>
+                    <p>Start with a free walk-through and trial night to see how our overnight K9 patrols work.</p>
+                    <a href="#contact" className="site-link" data-testid="link-services-consultation">Arrange a walk-through <ArrowRight size={16} aria-hidden="true" /></a>
+                  </div>
+                  <img src="/k9-hero.jpg" alt="A security dog and handler outside a commercial building" width="1024" height="1024" loading="lazy" decoding="async" />
                 </article>
               </div>
             </div>
@@ -228,21 +235,18 @@ function Home() {
                   <h2>{businessName}</h2>
                   <p>K9 Protective Services is a K9 security business based on the Gold Coast, Queensland, with a focus on construction-site night patrols.</p>
                 </div>
-                <div id="standard">
-                  <p className="section-label">Our standard</p>
-                  <h3>Professionalism is a behaviour.</h3>
-                  <p>We bring preparation, judgement and a calm approach to vulnerable situations.</p>
-                  <ul className="standards-list">
-                    {['Licensing and insurance details on request', 'Scenario-led K9 training', 'Briefings built around you', 'Incident-ready reporting'].map((item) => (
-                      <li key={item}><Check size={16} aria-hidden="true" />{item}</li>
-                    ))}
-                  </ul>
-                </div>
+                <blockquote className="standards-quote">“Quiet enough to fit in. Capable enough to change the outcome.”</blockquote>
               </div>
-              <figure className="standards-figure">
-                <img src="/k9-hero.jpg" alt="A security dog and handler outside a commercial building" width="1024" height="1024" loading="lazy" decoding="async" />
-                <figcaption>“Quiet enough to fit in. Capable enough to change the outcome.”</figcaption>
-              </figure>
+              <div id="standard" className="standards-copy standards-panel">
+                <p className="section-label">Our standard</p>
+                <h3>Professionalism is a behaviour.</h3>
+                <p>We bring preparation, judgement and a calm approach to vulnerable situations.</p>
+                <ul className="standards-list">
+                  {['Licensing and insurance details on request', 'Scenario-led K9 training', 'Briefings built around you', 'Incident-ready reporting'].map((item) => (
+                    <li key={item}><Check size={16} aria-hidden="true" />{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 
